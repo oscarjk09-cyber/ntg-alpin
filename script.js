@@ -874,3 +874,29 @@ if (localStorage.getItem("theme") === "light") {
     document.body.classList.add("light-mode");
     themeToggle.textContent = "🌙 Mørk modus";
 }
+/* =====================================================
+   LIQUID RIPPLE EFFECT
+===================================================== */
+
+document.addEventListener("click", function (event) {
+
+    const target = event.target.closest(
+        "button, .button, .athlete-card, .theme-toggle, select"
+    );
+
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+
+    const ripple = document.createElement("span");
+    ripple.classList.add("ripple");
+
+    ripple.style.left = `${event.clientX - rect.left}px`;
+    ripple.style.top = `${event.clientY - rect.top}px`;
+
+    target.appendChild(ripple);
+
+    setTimeout(() => {
+        ripple.remove();
+    }, 800);
+});
