@@ -912,11 +912,12 @@ body.light-mode footer {
     border-top: 1px solid rgba(15, 23, 42, 0.1);
     color: #64748b;
 }
-/* =====================================================
-   LIQUID GLASS
-===================================================== */
 
-/* Mer glass på hovedkortene */
+/* ==========================================
+   FROSTED GLASS – NTG ALPINE STATISTICS
+========================================== */
+
+/* Glass på alle hovedbokser */
 .overview-card,
 .selectors,
 .chart-container,
@@ -924,15 +925,146 @@ body.light-mode footer {
 .athlete-card,
 #about {
     position: relative;
-    overflow: hidden;
+    isolation: isolate;
 
-    backdrop-filter: blur(25px) saturate(140%);
-    -webkit-backdrop-filter: blur(25px) saturate(140%);
+    background: rgba(30, 45, 65, 0.38) !important;
+
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
 
     box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.02);
+        0 12px 40px rgba(0, 0, 0, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.04);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Glassrefleksjon */
+.overview-card::before,
+.selectors::before,
+.chart-container::before,
+.card::before,
+.athlete-card::before,
+#about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.12),
+            transparent 35%,
+            transparent 70%,
+            rgba(255, 255, 255, 0.035)
+        );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Hover – glass får mer dybde */
+.overview-card:hover,
+.card:hover,
+.athlete-card:hover {
+    border-color: rgba(125, 211, 252, 0.35);
+
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        0 0 25px rgba(56, 189, 248, 0.06);
+}
+
+/* Glass på navigasjonen */
+nav {
+    background: rgba(8, 13, 24, 0.58);
+
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Glass på input og select */
+select,
+input[type="search"] {
+    background: rgba(15, 25, 42, 0.48);
+
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================
+   LIGHT MODE GLASS
+========================================== */
+
+body.light-mode .overview-card,
+body.light-mode .selectors,
+body.light-mode .chart-container,
+body.light-mode .card,
+body.light-mode .athlete-card,
+body.light-mode #about {
+    background: rgba(255, 255, 255, 0.48) !important;
+
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 12px 40px rgba(15, 23, 42, 0.07),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(15, 23, 42, 0.04);
+}
+
+body.light-mode nav {
+    background: rgba(255, 255, 255, 0.58);
+
+    backdrop-filter: blur(30px) saturate(170%);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
+
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode select,
+body.light-mode input[type="search"] {
+    background: rgba(255, 255, 255, 0.55);
+
+    color: #0f172a;
+
+    border: 1px solid rgba(15, 23, 42, 0.10);
+}
+
+/* Mobil – behold god lesbarhet */
+@media (max-width: 600px) {
+    .overview-card,
+    .selectors,
+    .chart-container,
+    .card,
+    .athlete-card,
+    #about {
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+    }
+}
+
+/* Respekter redusert bevegelse */
+@media (prefers-reduced-motion: reduce) {
+    .overview-card,
+    .card,
+    .athlete-card {
+        transition: none;
+    }
 }
 
 /* Flytende lysrefleks */
