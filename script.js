@@ -155,10 +155,23 @@ const athletes = {
         seasons: {}
     },
 
-    mathilde: {
+  mathilde: {
         name: "Mathilde Liland Vik",
         group: "3. klasse",
-        seasons: {}
+        seasons: {},
+        lists: [
+            { season: "2025/26", list: 13, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 14, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 15, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 16, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 17, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 18, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 19, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 20, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 21, SL: 113.11, GS: 79.70 },
+            { season: "2025/26", list: 22, SL: 113.11, GS: 79.70 },
+            { season: "2026/27", list: 0, SL: 153.61, GS: 97.09 }
+        ]
     },
 
     // MEDTRENENDE
