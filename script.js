@@ -1,4 +1,3 @@
-
 const athletes = {
     // 2. KLASSE
 
@@ -16,7 +15,20 @@ const athletes = {
         group: "2. klasse",
         seasons: {
             "2026/27": { SL: 72.02, GS: 82.24 }
-        }
+        },
+        lists: [
+            { season: "2025/26", list: 13, SL: 83.57, GS: 113.49 },
+            { season: "2025/26", list: 14, SL: 83.57, GS: 113.49 },
+            { season: "2025/26", list: 15, SL: 66.81, GS: 106.65 },
+            { season: "2025/26", list: 16, SL: 66.81, GS: 106.65 },
+            { season: "2025/26", list: 17, SL: 66.81, GS: 106.65 },
+            { season: "2025/26", list: 18, SL: 62.88, GS: 69.70 },
+            { season: "2025/26", list: 19, SL: 62.88, GS: 69.70 },
+            { season: "2025/26", list: 20, SL: 62.88, GS: 69.70 },
+            { season: "2025/26", list: 21, SL: 62.88, GS: 69.70 },
+            { season: "2025/26", list: 22, SL: 62.88, GS: 69.70 },
+            { season: "2026/27", list: 0, SL: 72.02, GS: 82.24 }
+        ]
     },
 
     iris: {
@@ -28,7 +40,20 @@ const athletes = {
     oscar: {
         name: "Oscar Johansson Krigstrøm",
         group: "2. klasse",
-        seasons: {}
+        seasons: {},
+        lists: [
+            { season: "2025/26", list: 13, SL: 105.04, GS: 106.04 },
+            { season: "2025/26", list: 14, SL: 105.04, GS: 106.04 },
+            { season: "2025/26", list: 15, SL: 83.18, GS: 99.48 },
+            { season: "2025/26", list: 16, SL: 83.18, GS: 99.48 },
+            { season: "2025/26", list: 17, SL: 83.18, GS: 99.48 },
+            { season: "2025/26", list: 18, SL: 83.18, GS: 96.43 },
+            { season: "2025/26", list: 19, SL: 83.18, GS: 96.43 },
+            { season: "2025/26", list: 20, SL: 83.18, GS: 96.43 },
+            { season: "2025/26", list: 21, SL: 83.18, GS: 92.10 },
+            { season: "2025/26", list: 22, SL: 83.18, GS: 92.10 },
+            { season: "2026/27", list: 0, SL: 91.14, GS: 100.83 }
+        ]
     },
 
     hulda: {
@@ -81,7 +106,21 @@ const athletes = {
         fisCode: "423075",
         seasons: {
             "2026/27": { SL: 80.57, GS: 69.27 }
-        }
+        },
+        // Én rad per FIS-liste. list: 0 = Base List.
+        lists: [
+            { season: "2025/26", list: 13, SL: 105.54, GS: 83.84 },
+            { season: "2025/26", list: 14, SL: 105.54, GS: 83.84 },
+            { season: "2025/26", list: 15, SL: 93.39, GS: 76.12 },
+            { season: "2025/26", list: 16, SL: 93.39, GS: 72.74 },
+            { season: "2025/26", list: 17, SL: 85.02, GS: 65.49 },
+            { season: "2025/26", list: 18, SL: 81.67, GS: 59.78 },
+            { season: "2025/26", list: 19, SL: 81.67, GS: 59.78 },
+            { season: "2025/26", list: 20, SL: 81.67, GS: 59.78 },
+            { season: "2025/26", list: 21, SL: 73.76, GS: 59.78 },
+            { season: "2025/26", list: 22, SL: 73.76, GS: 59.78 },
+            { season: "2026/27", list: 0, SL: 80.57, GS: 69.27 }
+        ]
     },
 
     oda: {
@@ -162,7 +201,7 @@ const svg = document.getElementById("developmentChart");
 const colors = ["#38bdf8", "#fb923c"];
 
 
-// HENT POENG
+// POENG FRA history.json (valgfritt, fylles av oppdateringsskriptet)
 
 let history = {};
 
@@ -171,39 +210,45 @@ async function loadHistory() {
         const res = await fetch("history.json", { cache: "no-store" });
         history = (await res.json()).athletes || {};
     } catch {
-        history = {}; // siden fungerer fortsatt med de håndskrevne sesongene
+        history = {}; // fungerer fortsatt med listene i denne filen
     }
 }
 
-function formatDate(iso) {
-    return new Date(iso).toLocaleDateString("nb-NO", {
-        month: "short",
-        year: "2-digit"
-    });
-}
 
-// HENT POENG: automatiske målinger + gamle håndskrevne sesonger
+// HENT POENG
+// Hvert punkt = én FIS-liste. Lister fra "lists" og history.json slås sammen.
+// Gamle sesongtall ("seasons") brukes bare hvis utøveren ikke har noen lister.
+
 function getResults(athlete, type) {
-    const auto = (history[athlete.fisCode] || []).map(h => ({
-        date: h.date,
-        season: h.season,
-        label: formatDate(h.date),
-        value: h[type]
-    }));
+    const merged = new Map();
 
-    // Håndskrevne sesonger brukes bare når vi ikke har automatiske data for samme sesong
-    const covered = new Set(auto.map(h => h.season));
+    const add = entry => {
+        merged.set(`${entry.season}-${entry.list}`, entry);
+    };
 
-    const manual = Object.entries(athlete.seasons)
-        .filter(([season]) => !covered.has(season))
-        .map(([season, data]) => ({
-            date: `20${season.slice(-2)}-04-01`, // plasseres på slutten av sesongen
-            season,
+    (athlete.lists || []).forEach(add);
+    (history[athlete.fisCode] || []).forEach(add);
+
+    let items;
+
+    if (merged.size) {
+        items = [...merged.values()].map(h => ({
+            // "date" er en sorteringsnøkkel: sesong + listenummer
+            date: `${h.season}-${String(h.list).padStart(2, "0")}`,
+            label: h.list === 0
+                ? `Base ${h.season.slice(2)}`
+                : `L${h.list} ${h.season.slice(2)}`,
+            value: h[type]
+        }));
+    } else {
+        items = Object.entries(athlete.seasons).map(([season, data]) => ({
+            date: `${season}-99`,
             label: season,
             value: data[type]
         }));
+    }
 
-    return [...manual, ...auto]
+    return items
         .filter(item =>
             Number.isFinite(item.value) &&
             item.value > 0 &&
@@ -211,6 +256,7 @@ function getResults(athlete, type) {
         )
         .sort((a, b) => a.date.localeCompare(b.date));
 }
+
 
 // FYLL UT VELGERNE
 
@@ -251,7 +297,6 @@ function populateSelectors() {
 
 // TEGN GRAF
 
-
 function drawChart() {
     const a = athletes[select1.value];
     const b = athletes[select2.value];
@@ -280,12 +325,12 @@ function drawChart() {
         return;
     }
 
-    // Tidspunkter på x-aksen (sortert på dato)
+    // Hver FIS-liste = ett punkt på x-aksen (sortert)
     const years = [...new Set(
         all.map(item => item.date)
     )].sort();
 
-    // Tekst som vises under hvert tidspunkt
+    // Teksten som vises under hver liste
     const labelOf = Object.fromEntries(
         all.map(item => [item.date, item.label])
     );
@@ -319,7 +364,6 @@ function drawChart() {
 
     // RUTENETT
 
-    
     for (let i = 0; i <= 4; i++) {
         const value = min + (max - min) * i / 4;
         const yy = y(value);
@@ -339,24 +383,24 @@ function drawChart() {
     }
 
 
-    // SESONGER
-    
+    // LISTER (x-aksen)
+
+    const axisFont = years.length > 8 ? 10 : 13;
+
     years.forEach((year, i) => {
         html += `
             <text x="${x(i)}" y="310"
                 text-anchor="middle"
                 fill="#94a3b8"
-                font-size="13">
+                font-size="${axisFont}">
                 ${labelOf[year]}
             </text>
         `;
     });
 
 
-
     // TEGN LINJER OG PUNKTER
 
-  
     function drawLine(results, color) {
         if (!results.length) return "";
 
@@ -368,7 +412,7 @@ function drawChart() {
             value: item.value
         }));
 
-        // Koble sammen alle målingene til utøveren
+        // Koble sammen alle listene til utøveren
         coordinates.forEach((point, i) => {
             if (i === 0) return;
 
@@ -431,17 +475,18 @@ function updateStats(a, b, type) {
     document.getElementById("name1").textContent = a.name;
     document.getElementById("name2").textContent = b.name;
 
-    document.getElementById("points1").textContent =
-        resultsA.length
-            ? resultsA[resultsA.length - 1].value.toFixed(2) +
-              " FIS-poeng"
+    const latestText = results =>
+        results.length
+            ? results[results.length - 1].value.toFixed(2) +
+              " FIS-poeng (" +
+              results[results.length - 1].label + ")"
             : "Ingen registrerte poeng";
 
+    document.getElementById("points1").textContent =
+        latestText(resultsA);
+
     document.getElementById("points2").textContent =
-        resultsB.length
-            ? resultsB[resultsB.length - 1].value.toFixed(2) +
-              " FIS-poeng"
-            : "Ingen registrerte poeng";
+        latestText(resultsB);
 
     const better = document.getElementById("better");
     const description = document.getElementById("improvementText");
@@ -449,7 +494,7 @@ function updateStats(a, b, type) {
     if (resultsA.length < 2 || resultsB.length < 2) {
         better.textContent = "Ikke tilgjengelig";
         description.textContent =
-            "Krever minst to sesonger med poeng";
+            "Krever minst to lister med poeng";
         return;
     }
 
@@ -470,7 +515,7 @@ function updateStats(a, b, type) {
     }
 
     description.textContent =
-        "Basert på endring i FIS-poeng";
+        "Endring i FIS-poeng fra første til siste registrerte liste";
 }
 
 
