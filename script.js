@@ -85,7 +85,7 @@ const athletes = {
 
     // 3. KLASSE
 
-    teodor: {
+   teodor: {
         name: "Teodor Aarnes",
         group: "3. klasse",
         fisCode: "423078",
@@ -93,7 +93,20 @@ const athletes = {
             "2024/25": { SL: 126.46, GS: 194.15 },
             "2025/26": { SL: 100.91, GS: 108.67 },
             "2026/27": { SL: 113.29, GS: 117.95 }
-        }
+        },
+        lists: [
+            { season: "2025/26", list: 13, SL: 126.46, GS: 132.21 },
+            { season: "2025/26", list: 14, SL: 126.46, GS: 132.21 },
+            { season: "2025/26", list: 15, SL: 106.49, GS: 108.67 },
+            { season: "2025/26", list: 16, SL: 106.49, GS: 108.67 },
+            { season: "2025/26", list: 17, SL: 106.49, GS: 108.67 },
+            { season: "2025/26", list: 18, SL: 100.91, GS: 108.67 },
+            { season: "2025/26", list: 19, SL: 100.91, GS: 108.67 },
+            { season: "2025/26", list: 20, SL: 100.91, GS: 108.67 },
+            { season: "2025/26", list: 21, SL: 100.91, GS: 108.67 },
+            { season: "2025/26", list: 22, SL: 100.91, GS: 108.67 },
+            { season: "2026/27", list: 0, SL: 113.29, GS: 117.95 }
+        ]
     },
 
     arnor: {
