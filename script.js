@@ -127,7 +127,20 @@ const athletes = {
         name: "Oda Hystad Solberg",
         group: "3. klasse",
         fisCode: "426591",
-        seasons: {}
+        seasons: {},
+        lists: [
+            { season: "2025/26", list: 13, SL: 139.53, GS: 143.42 },
+            { season: "2025/26", list: 14, SL: 139.53, GS: 143.42 },
+            { season: "2025/26", list: 15, SL: 117.49, GS: 118.31 },
+            { season: "2025/26", list: 16, SL: 117.49, GS: 118.31 },
+            { season: "2025/26", list: 17, SL: 117.49, GS: 118.31 },
+            { season: "2025/26", list: 18, SL: 117.49, GS: 118.31 },
+            { season: "2025/26", list: 19, SL: 113.79, GS: 113.01 },
+            { season: "2025/26", list: 20, SL: 113.79, GS: 113.01 },
+            { season: "2025/26", list: 21, SL: 104.75, GS: 107.71 },
+            { season: "2025/26", list: 22, SL: 104.75, GS: 107.71 },
+            { season: "2026/27", list: 0, SL: 115.95, GS: 117.08 }
+        ]
     },
 
     andreasOvreseth: {
