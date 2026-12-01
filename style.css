@@ -908,3 +908,190 @@ body.light-mode footer {
     border-top: 1px solid rgba(15, 23, 42, 0.1);
     color: #64748b;
 }
+/* =====================================================
+   LIQUID GLASS
+===================================================== */
+
+/* Mer glass på hovedkortene */
+.overview-card,
+.selectors,
+.chart-container,
+.card,
+.athlete-card,
+#about {
+    position: relative;
+    overflow: hidden;
+
+    backdrop-filter: blur(25px) saturate(140%);
+    -webkit-backdrop-filter: blur(25px) saturate(140%);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.02);
+}
+
+/* Flytende lysrefleks */
+.overview-card::before,
+.selectors::before,
+.chart-container::before,
+.card::before,
+.athlete-card::before,
+#about::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -60%;
+    width: 45%;
+    height: 300%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.10),
+        transparent
+    );
+
+    transform: rotate(18deg);
+    transition: left 0.8s ease;
+
+    pointer-events: none;
+}
+
+.overview-card:hover::before,
+.selectors:hover::before,
+.chart-container:hover::before,
+.card:hover::before,
+.athlete-card:hover::before,
+#about:hover::before {
+    left: 120%;
+}
+
+/* Glass-knapper */
+.button,
+.theme-toggle,
+.athlete-card button {
+    position: relative;
+    overflow: hidden;
+
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Glans på knapper */
+.button::after,
+.theme-toggle::after,
+.athlete-card button::after {
+    content: "";
+    position: absolute;
+    top: -80%;
+    left: -100%;
+    width: 50%;
+    height: 250%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+
+    transform: rotate(20deg);
+    transition: left 0.6s ease;
+
+    pointer-events: none;
+}
+
+.button:hover::after,
+.theme-toggle:hover::after,
+.athlete-card button:hover::after {
+    left: 140%;
+}
+
+/* =====================================================
+   BØLGE / DRÅPE-EFFEKT
+===================================================== */
+
+.ripple {
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: rgba(56, 189, 248, 0.45);
+
+    transform: translate(-50%, -50%) scale(0);
+
+    animation: rippleEffect 0.8s ease-out;
+
+    pointer-events: none;
+
+    box-shadow:
+        0 0 20px rgba(56, 189, 248, 0.25),
+        0 0 40px rgba(56, 189, 248, 0.12);
+}
+
+@keyframes rippleEffect {
+    0% {
+        width: 10px;
+        height: 10px;
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+
+    100% {
+        width: 450px;
+        height: 450px;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* =====================================================
+   LIQUID GLASS PÅ INPUTS
+===================================================== */
+
+select,
+input[type="search"] {
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+select:hover,
+input[type="search"]:hover {
+    box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.12),
+        0 8px 30px rgba(56, 189, 248, 0.05);
+}
+
+/* =====================================================
+   LYS MODUS – MER GLASS
+===================================================== */
+
+body.light-mode .overview-card,
+body.light-mode .selectors,
+body.light-mode .chart-container,
+body.light-mode .card,
+body.light-mode .athlete-card,
+body.light-mode #about {
+    backdrop-filter: blur(25px) saturate(145%);
+    -webkit-backdrop-filter: blur(25px) saturate(145%);
+
+    box-shadow:
+        0 20px 60px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.03);
+}
+
+body.light-mode .ripple {
+    background: rgba(2, 132, 199, 0.22);
+
+    box-shadow:
+        0 0 20px rgba(2, 132, 199, 0.15),
+        0 0 40px rgba(2, 132, 199, 0.08);
