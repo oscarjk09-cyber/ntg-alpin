@@ -89,7 +89,7 @@ nav a:hover {
 ========================= */
 
 .hero {
-    min-height: 600px;
+    min-height: 680px;
     padding: 110px 10%;
     display: flex;
     flex-direction: column;
@@ -99,19 +99,22 @@ nav a:hover {
     background:
         linear-gradient(
             90deg,
-            #080d18 5%,
-            rgba(8, 13, 24, 0.84) 45%,
-            rgba(8, 13, 24, 0.12)
+            rgba(8, 13, 24, 0.96) 0%,
+            rgba(8, 13, 24, 0.82) 30%,
+            rgba(8, 13, 24, 0.38) 58%,
+            rgba(8, 13, 24, 0.08) 100%
         ),
         linear-gradient(
             0deg,
-            #080d18,
-            transparent 55%
+            rgba(8, 13, 24, 0.72),
+            transparent 45%
         ),
         url("hero-alpinist.png");
 
     background-size: cover;
-    background-position: center;
+    background-position: center 55%;
+
+    overflow: hidden;
 }
 
 .hero::after {
@@ -121,8 +124,8 @@ nav a:hover {
 
     background:
         radial-gradient(
-            circle at 70% 45%,
-            rgba(56, 189, 248, 0.07),
+            circle at 70% 40%,
+            rgba(56, 189, 248, 0.10),
             transparent 35%
         );
 
@@ -727,19 +730,20 @@ body.light-mode .hero {
     background:
         linear-gradient(
             90deg,
-            rgba(244, 247, 251, 0.98) 5%,
-            rgba(244, 247, 251, 0.82) 45%,
-            rgba(244, 247, 251, 0.12)
+            rgba(244, 247, 251, 0.94) 0%,
+            rgba(244, 247, 251, 0.78) 30%,
+            rgba(244, 247, 251, 0.30) 58%,
+            rgba(244, 247, 251, 0.05) 100%
         ),
         linear-gradient(
             0deg,
-            #f4f7fb,
-            transparent 55%
+            rgba(244, 247, 251, 0.55),
+            transparent 45%
         ),
         url("hero-alpinist.png");
 
     background-size: cover;
-    background-position: center;
+    background-position: center 55%;
 }
 
 body.light-mode .hero h1 {
