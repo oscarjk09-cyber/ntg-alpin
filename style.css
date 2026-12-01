@@ -689,3 +689,222 @@ footer {
         padding: 25px;
     }
 }
+/* =========================
+   LYS MODUS
+========================= */
+
+body.light-mode {
+    background:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.05), transparent 30%),
+        #f4f7fb;
+
+    color: #0f172a;
+}
+
+/* NAV */
+
+body.light-mode nav {
+    background: rgba(255, 255, 255, 0.78);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+body.light-mode nav h2 {
+    color: #0f172a;
+}
+
+body.light-mode nav a {
+    color: #475569;
+}
+
+body.light-mode nav a:hover {
+    color: #0284c7;
+}
+
+/* HERO */
+
+body.light-mode .hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(244, 247, 251, 0.98) 5%,
+            rgba(244, 247, 251, 0.82) 45%,
+            rgba(244, 247, 251, 0.12)
+        ),
+        linear-gradient(
+            0deg,
+            #f4f7fb,
+            transparent 55%
+        ),
+        url("hero-alpinist.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+body.light-mode .hero h1 {
+    color: #0f172a;
+}
+
+body.light-mode .hero p {
+    color: #475569;
+}
+
+body.light-mode .hero-tag {
+    color: #64748b;
+}
+
+body.light-mode .button {
+    background: #38bdf8;
+    color: #07111e;
+}
+
+body.light-mode .button:hover {
+    background: #0f172a;
+    color: white;
+}
+
+/* SECTIONS */
+
+body.light-mode section h2 {
+    color: #0f172a;
+}
+
+body.light-mode .section-description {
+    color: #64748b;
+}
+
+/* GLASS-KORT */
+
+body.light-mode .overview-card,
+body.light-mode .selectors,
+body.light-mode .chart-container,
+body.light-mode .card,
+body.light-mode .athlete-card,
+body.light-mode #about {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.88),
+            rgba(248, 250, 252, 0.82)
+        );
+
+    border: 1px solid rgba(15, 23, 42, 0.1);
+
+    box-shadow:
+        0 20px 60px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* OVERSIKT */
+
+body.light-mode .overview-card span,
+body.light-mode .overview-card small {
+    color: #64748b;
+}
+
+body.light-mode .overview-card:hover {
+    border-color: rgba(2, 132, 199, 0.35);
+
+    box-shadow:
+        0 18px 50px rgba(15, 23, 42, 0.1),
+        0 0 35px rgba(56, 189, 248, 0.06);
+}
+
+/* SELECTORS */
+
+body.light-mode label {
+    color: #64748b;
+}
+
+body.light-mode select,
+body.light-mode input[type="search"] {
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+body.light-mode select:hover,
+body.light-mode input[type="search"]:hover {
+    background: #ffffff;
+}
+
+body.light-mode select:focus,
+body.light-mode input:focus {
+    border-color: rgba(2, 132, 199, 0.7);
+}
+
+/* GRAF */
+
+body.light-mode .chart-heading h3 {
+    color: #0f172a;
+}
+
+body.light-mode .chart-heading p {
+    color: #64748b;
+}
+
+body.light-mode .chart-legend {
+    color: #475569;
+}
+
+/* STATISTIKK */
+
+body.light-mode .card p {
+    color: #64748b;
+}
+
+body.light-mode .card h3 {
+    color: #0f172a;
+}
+
+/* UTØVERE */
+
+body.light-mode .athlete-card strong {
+    color: #0f172a;
+}
+
+body.light-mode .athlete-card span {
+    color: #64748b;
+}
+
+body.light-mode .athlete-card:hover {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(241, 245, 249, 0.9)
+        );
+}
+
+body.light-mode .athlete-card button {
+    background: rgba(241, 245, 249, 0.9);
+    color: #0284c7;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+body.light-mode .athlete-card button:hover {
+    background: #38bdf8;
+    color: #07111e;
+}
+
+/* OM PROSJEKTET */
+
+body.light-mode #about p {
+    color: #475569;
+}
+
+body.light-mode #about .data-note {
+    color: #64748b;
+}
+
+body.light-mode .fis-link:hover {
+    color: #0f172a;
+}
+
+/* FOOTER */
+
+body.light-mode footer {
+    border-top: 1px solid rgba(15, 23, 42, 0.1);
+    color: #64748b;
+}
