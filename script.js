@@ -44,12 +44,25 @@ const athletes = {
         ]
     },
 
-    iris: {
+   iris: {
         name: "Iris Heidarsdottir",
         group: "2. klasse",
-        seasons: {}
+        seasons: {},
+        lists: [
+            // SL: null = ingen poeng i denne listen ("---" hos FIS)
+            { season: "2025/26", list: 13, SL: null, GS: 154.47 },
+            { season: "2025/26", list: 14, SL: null, GS: 154.47 },
+            { season: "2025/26", list: 15, SL: null, GS: 154.47 },
+            { season: "2025/26", list: 16, SL: null, GS: 154.47 },
+            { season: "2025/26", list: 17, SL: null, GS: 154.47 },
+            { season: "2025/26", list: 18, SL: null, GS: 154.47 },
+            { season: "2025/26", list: 19, SL: 134.98, GS: 154.47 },
+            { season: "2025/26", list: 20, SL: 134.98, GS: 154.47 },
+            { season: "2025/26", list: 21, SL: 134.98, GS: 103.16 },
+            { season: "2025/26", list: 22, SL: 133.95, GS: 103.16 },
+            { season: "2026/27", list: 0, SL: 140.92, GS: 128.06 }
+        ]
     },
-
     oscar: {
         name: "Oscar Johansson Krigstrøm",
         group: "2. klasse",
@@ -72,7 +85,21 @@ const athletes = {
     hulda: {
         name: "Hulda Arnarsdottir",
         group: "2. klasse",
-        seasons: {}
+        seasons: {},
+        lists: [
+            // GS: null = ingen poeng ("---" hos FIS)
+            { season: "2025/26", list: 13, SL: 205.06, GS: null },
+            { season: "2025/26", list: 14, SL: 205.06, GS: null },
+            { season: "2025/26", list: 15, SL: 205.06, GS: null },
+            { season: "2025/26", list: 16, SL: 205.06, GS: null },
+            { season: "2025/26", list: 17, SL: 205.06, GS: null },
+            { season: "2025/26", list: 18, SL: 205.06, GS: null },
+            { season: "2025/26", list: 19, SL: 205.06, GS: null },
+            { season: "2025/26", list: 20, SL: 205.06, GS: null },
+            { season: "2025/26", list: 21, SL: 205.06, GS: null },
+            { season: "2025/26", list: 22, SL: 205.06, GS: null },
+            { season: "2026/27", list: 0, SL: 257.59, GS: null }
+        ]
     },
 
     nikolai: {
@@ -146,10 +173,23 @@ const athletes = {
         ]
     },
 
-    christiane: {
+  christiane: {
         name: "Christiane Thorvik Furseth",
         group: "3. klasse",
-        seasons: {}
+        seasons: {},
+        lists: [
+            { season: "2025/26", list: 13, SL: 61.14, GS: 66.71 },
+            { season: "2025/26", list: 14, SL: 61.14, GS: 66.71 },
+            { season: "2025/26", list: 15, SL: 56.29, GS: 66.71 },
+            { season: "2025/26", list: 16, SL: 56.29, GS: 66.71 },
+            { season: "2025/26", list: 17, SL: 56.29, GS: 66.71 },
+            { season: "2025/26", list: 18, SL: 56.29, GS: 66.71 },
+            { season: "2025/26", list: 19, SL: 56.29, GS: 66.71 },
+            { season: "2025/26", list: 20, SL: 56.29, GS: 66.71 },
+            { season: "2025/26", list: 21, SL: 56.29, GS: 66.71 },
+            { season: "2025/26", list: 22, SL: 56.29, GS: 66.71 },
+            { season: "2026/27", list: 0, SL: 67.22, GS: 76.16 }
+        ]
     },
 
     mads: {
@@ -195,16 +235,42 @@ const athletes = {
         ]
     },
 
-    andreasOvreseth: {
+  andreasOvreseth: {
         name: "Andreas Øvreseth Strøm",
         group: "3. klasse",
-        seasons: {}
+        seasons: {},
+        lists: [
+            { season: "2025/26", list: 13, SL: 119.87, GS: 112.91 },
+            { season: "2025/26", list: 14, SL: 119.87, GS: 112.91 },
+            { season: "2025/26", list: 15, SL: 118.22, GS: 111.47 },
+            { season: "2025/26", list: 16, SL: 118.22, GS: 111.47 },
+            { season: "2025/26", list: 17, SL: 118.22, GS: 111.47 },
+            { season: "2025/26", list: 18, SL: 116.43, GS: 111.47 },
+            { season: "2025/26", list: 19, SL: 116.43, GS: 111.47 },
+            { season: "2025/26", list: 20, SL: 116.43, GS: 111.47 },
+            { season: "2025/26", list: 21, SL: 114.30, GS: 107.62 },
+            { season: "2025/26", list: 22, SL: 114.30, GS: 107.62 },
+            { season: "2026/27", list: 0, SL: 121.29, GS: 116.61 }
+        ]
     },
 
     herman: {
         name: "Herman Brudvik Sørensen",
         group: "3. klasse",
-        seasons: {}
+        seasons: {},
+        lists: [
+            { season: "2025/26", list: 13, SL: 126.89, GS: 119.06 },
+            { season: "2025/26", list: 14, SL: 117.59, GS: 119.06 },
+            { season: "2025/26", list: 15, SL: 103.92, GS: 116.32 },
+            { season: "2025/26", list: 16, SL: 103.92, GS: 116.32 },
+            { season: "2025/26", list: 17, SL: 103.92, GS: 116.32 },
+            { season: "2025/26", list: 18, SL: 97.12, GS: 111.14 },
+            { season: "2025/26", list: 19, SL: 97.12, GS: 111.14 },
+            { season: "2025/26", list: 20, SL: 97.12, GS: 111.14 },
+            { season: "2025/26", list: 21, SL: 83.19, GS: 66.83 },
+            { season: "2025/26", list: 22, SL: 83.19, GS: 66.83 },
+            { season: "2026/27", list: 0, SL: 94.68, GS: 82.09 }
+        ]
     },
 
   mathilde: {
@@ -231,7 +297,76 @@ const athletes = {
     ludvig: {
         name: "Ludvig Seterås Stinessen",
         group: "Medtrenende",
-        seasons: {}
+        seasons: {},
+        // Liste 1 i hver sesong og Base List 2024 mangler (ikke på skjermbildene)
+        lists: [
+            { season: "2023/24", list: 2, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 3, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 4, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 5, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 6, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 7, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 8, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 9, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 10, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 11, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 12, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 13, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 14, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 15, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 16, SL: 97.91, GS: 88.88 },
+            { season: "2023/24", list: 17, SL: 97.91, GS: 85.28 },
+            { season: "2023/24", list: 18, SL: 97.91, GS: 85.28 },
+            { season: "2023/24", list: 19, SL: 97.91, GS: 85.28 },
+            { season: "2023/24", list: 20, SL: 97.91, GS: 85.28 },
+            { season: "2023/24", list: 21, SL: 97.91, GS: 85.28 },
+            { season: "2023/24", list: 22, SL: 97.91, GS: 85.28 },
+            { season: "2024/25", list: 0, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 2, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 3, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 4, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 5, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 6, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 7, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 8, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 9, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 10, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 11, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 12, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 13, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 14, SL: 146.87, GS: 85.28 },
+            { season: "2024/25", list: 15, SL: 100.66, GS: 85.28 },
+            { season: "2024/25", list: 16, SL: 100.66, GS: 85.28 },
+            { season: "2024/25", list: 17, SL: 91.09, GS: 85.28 },
+            { season: "2024/25", list: 18, SL: 91.09, GS: 85.28 },
+            { season: "2024/25", list: 19, SL: 88.44, GS: 85.16 },
+            { season: "2024/25", list: 20, SL: 88.44, GS: 85.16 },
+            { season: "2024/25", list: 21, SL: 88.44, GS: 85.16 },
+            { season: "2024/25", list: 22, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 0, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 2, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 3, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 4, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 5, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 6, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 7, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 8, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 9, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 10, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 11, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 12, SL: 88.44, GS: 85.16 },
+            { season: "2025/26", list: 13, SL: 84.84, GS: 85.16 },
+            { season: "2025/26", list: 14, SL: 84.84, GS: 85.16 },
+            { season: "2025/26", list: 15, SL: 84.84, GS: 85.16 },
+            { season: "2025/26", list: 16, SL: 84.84, GS: 85.16 },
+            { season: "2025/26", list: 17, SL: 84.84, GS: 85.16 },
+            { season: "2025/26", list: 18, SL: 84.84, GS: 85.16 },
+            { season: "2025/26", list: 19, SL: 84.84, GS: 85.16 },
+            { season: "2025/26", list: 20, SL: 74.97, GS: 76.85 },
+            { season: "2025/26", list: 21, SL: 74.97, GS: 66.81 },
+            { season: "2025/26", list: 22, SL: 74.97, GS: 66.81 },
+            { season: "2026/27", list: 0, SL: 82.32, GS: 80.22 }
+        ]
     },
 
     mari: {
@@ -240,21 +375,136 @@ const athletes = {
         seasons: {}
     },
 
-    mathea: {
+  mathea: {
         name: "Mathea Trillhus",
         group: "Medtrenende",
         fisCode: "426528",
-        seasons: {}
+        seasons: {},
+        // Liste 1 i hver sesong og Base List 2024 mangler (ikke på skjermbildene)
+        lists: [
+            { season: "2023/24", list: 2, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 3, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 4, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 5, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 6, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 7, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 8, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 9, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 10, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 11, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 12, SL: 92.95, GS: 94.49 },
+            { season: "2023/24", list: 13, SL: 92.95, GS: 56.62 },
+            { season: "2023/24", list: 14, SL: 77.31, GS: 56.62 },
+            { season: "2023/24", list: 15, SL: 69.27, GS: 56.62 },
+            { season: "2023/24", list: 16, SL: 69.27, GS: 56.62 },
+            { season: "2023/24", list: 17, SL: 63.77, GS: 56.62 },
+            { season: "2023/24", list: 18, SL: 60.83, GS: 56.62 },
+            { season: "2023/24", list: 19, SL: 58.72, GS: 52.16 },
+            { season: "2023/24", list: 20, SL: 58.72, GS: 47.28 },
+            { season: "2023/24", list: 21, SL: 58.72, GS: 47.28 },
+            { season: "2023/24", list: 22, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 0, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 2, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 3, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 4, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 5, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 6, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 7, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 8, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 9, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 10, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 11, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 12, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 13, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 14, SL: 58.72, GS: 47.28 },
+            { season: "2024/25", list: 15, SL: 54.09, GS: 35.33 },
+            { season: "2024/25", list: 16, SL: 50.77, GS: 32.26 },
+            { season: "2024/25", list: 17, SL: 50.77, GS: 31.52 },
+            { season: "2024/25", list: 18, SL: 50.77, GS: 31.52 },
+            { season: "2024/25", list: 19, SL: 48.94, GS: 31.52 },
+            { season: "2024/25", list: 20, SL: 48.94, GS: 31.52 },
+            { season: "2024/25", list: 21, SL: 48.94, GS: 31.52 },
+            { season: "2024/25", list: 22, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 0, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 2, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 3, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 4, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 5, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 6, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 7, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 8, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 9, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 10, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 11, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 12, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 13, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 14, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 15, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 16, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 17, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 18, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 19, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 20, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 21, SL: 48.94, GS: 31.52 },
+            { season: "2025/26", list: 22, SL: 48.94, GS: 31.52 },
+            { season: "2026/27", list: 0, SL: 53.83, GS: 34.67 }
+        ]
     },
-
-    heine: {
+  heine: {
         name: "Heine Moen",
         group: "Medtrenende",
         fisCode: "423066",
         seasons: {
             "2024/25": { SL: 55.36, GS: 69.25 },
             "2026/27": { SL: 50.90, GS: 59.54 }
-        }
+        },
+        // Liste 1 i hver sesong og Base List 2025 mangler (ikke på skjermbildene)
+        lists: [
+            { season: "2024/25", list: 2, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 3, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 4, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 5, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 6, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 7, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 8, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 9, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 10, SL: 94.22, GS: 105.61 },
+            { season: "2024/25", list: 11, SL: 88.84, GS: 105.61 },
+            { season: "2024/25", list: 12, SL: 88.84, GS: 105.61 },
+            { season: "2024/25", list: 13, SL: 64.30, GS: 81.60 },
+            { season: "2024/25", list: 14, SL: 64.30, GS: 81.60 },
+            { season: "2024/25", list: 15, SL: 61.20, GS: 81.60 },
+            { season: "2024/25", list: 16, SL: 61.20, GS: 81.60 },
+            { season: "2024/25", list: 17, SL: 61.20, GS: 81.60 },
+            { season: "2024/25", list: 18, SL: 60.93, GS: 73.72 },
+            { season: "2024/25", list: 19, SL: 60.93, GS: 73.72 },
+            { season: "2024/25", list: 20, SL: 55.36, GS: 69.25 },
+            { season: "2024/25", list: 21, SL: 55.36, GS: 69.25 },
+            { season: "2024/25", list: 22, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 0, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 2, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 3, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 4, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 5, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 6, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 7, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 8, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 9, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 10, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 11, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 12, SL: 55.36, GS: 69.25 },
+            { season: "2025/26", list: 13, SL: 47.92, GS: 55.51 },
+            { season: "2025/26", list: 14, SL: 47.92, GS: 55.51 },
+            { season: "2025/26", list: 15, SL: 47.92, GS: 53.77 },
+            { season: "2025/26", list: 16, SL: 47.92, GS: 53.77 },
+            { season: "2025/26", list: 17, SL: 47.92, GS: 53.77 },
+            { season: "2025/26", list: 18, SL: 44.84, GS: 53.77 },
+            { season: "2025/26", list: 19, SL: 44.03, GS: 53.77 },
+            { season: "2025/26", list: 20, SL: 44.03, GS: 53.77 },
+            { season: "2025/26", list: 21, SL: 44.03, GS: 50.79 },
+            { season: "2025/26", list: 22, SL: 44.03, GS: 50.79 },
+            { season: "2026/27", list: 0, SL: 50.90, GS: 59.54 }
+        ]
     },
 
     lauritz: {
@@ -264,7 +514,54 @@ const athletes = {
         seasons: {
             "2025/26": { SL: 46.47, GS: 66.58 },
             "2026/27": { SL: 54.02, GS: 72.76 }
-        }
+        },
+        // Liste 1 i hver sesong og Base List 2025 mangler (ikke på skjermbildene)
+        lists: [
+            { season: "2024/25", list: 2, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 3, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 4, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 5, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 6, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 7, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 8, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 9, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 10, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 11, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 12, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 13, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 14, SL: 79.21, GS: 73.96 },
+            { season: "2024/25", list: 15, SL: 71.37, GS: 73.96 },
+            { season: "2024/25", list: 16, SL: 71.37, GS: 73.96 },
+            { season: "2024/25", list: 17, SL: 60.22, GS: 73.96 },
+            { season: "2024/25", list: 18, SL: 57.51, GS: 73.38 },
+            { season: "2024/25", list: 19, SL: 57.51, GS: 73.38 },
+            { season: "2024/25", list: 20, SL: 57.51, GS: 68.78 },
+            { season: "2024/25", list: 21, SL: 57.51, GS: 68.78 },
+            { season: "2024/25", list: 22, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 0, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 2, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 3, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 4, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 5, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 6, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 7, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 8, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 9, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 10, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 11, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 12, SL: 57.51, GS: 68.78 },
+            { season: "2025/26", list: 13, SL: 53.07, GS: 68.78 },
+            { season: "2025/26", list: 14, SL: 53.07, GS: 68.78 },
+            { season: "2025/26", list: 15, SL: 53.07, GS: 68.78 },
+            { season: "2025/26", list: 16, SL: 53.07, GS: 68.78 },
+            { season: "2025/26", list: 17, SL: 52.01, GS: 68.78 },
+            { season: "2025/26", list: 18, SL: 46.47, GS: 66.58 },
+            { season: "2025/26", list: 19, SL: 46.47, GS: 66.58 },
+            { season: "2025/26", list: 20, SL: 46.47, GS: 65.39 },
+            { season: "2025/26", list: 21, SL: 46.47, GS: 65.39 },
+            { season: "2025/26", list: 22, SL: 46.47, GS: 65.39 },
+            { season: "2026/27", list: 0, SL: 54.02, GS: 72.76 }
+        ]
     }
 };
 
