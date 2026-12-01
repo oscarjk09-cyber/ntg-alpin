@@ -1,13 +1,26 @@
 const athletes = {
     // 2. KLASSE
 
-    kari: {
+  kari: {
         name: "Kári Freyr Orrason",
         group: "2. klasse",
         fisCode: "250506",
         seasons: {
             "2026/27": { SL: 78.17, GS: 96.91 }
-        }
+        },
+        lists: [
+            { season: "2025/26", list: 13, SL: 126.43, GS: 135.62 },
+            { season: "2025/26", list: 14, SL: 124.60, GS: 135.62 },
+            { season: "2025/26", list: 15, SL: 89.73, GS: 135.62 },
+            { season: "2025/26", list: 16, SL: 89.73, GS: 135.62 },
+            { season: "2025/26", list: 17, SL: 89.73, GS: 135.62 },
+            { season: "2025/26", list: 18, SL: 89.73, GS: 122.71 },
+            { season: "2025/26", list: 19, SL: 89.73, GS: 122.71 },
+            { season: "2025/26", list: 20, SL: 89.73, GS: 122.71 },
+            { season: "2025/26", list: 21, SL: 65.34, GS: 82.81 },
+            { season: "2025/26", list: 22, SL: 65.34, GS: 82.81 },
+            { season: "2026/27", list: 0, SL: 78.17, GS: 96.91 }
+        ]
     },
 
     oliver: {
