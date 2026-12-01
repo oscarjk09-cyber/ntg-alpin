@@ -80,7 +80,20 @@ const athletes = {
         group: "2. klasse",
         seasons: {
             "2026/27": { SL: 108.03, GS: 116.60 }
-        }
+        },
+        lists: [
+            { season: "2025/26", list: 13, SL: 133.39, GS: 156.91 },
+            { season: "2025/26", list: 14, SL: 133.39, GS: 156.91 },
+            { season: "2025/26", list: 15, SL: 110.11, GS: 113.18 },
+            { season: "2025/26", list: 16, SL: 110.11, GS: 113.18 },
+            { season: "2025/26", list: 17, SL: 110.11, GS: 113.18 },
+            { season: "2025/26", list: 18, SL: 106.48, GS: 106.71 },
+            { season: "2025/26", list: 19, SL: 106.48, GS: 106.71 },
+            { season: "2025/26", list: 20, SL: 106.48, GS: 106.71 },
+            { season: "2025/26", list: 21, SL: 99.96, GS: 106.71 },
+            { season: "2025/26", list: 22, SL: 99.96, GS: 106.71 },
+            { season: "2026/27", list: 0, SL: 108.03, GS: 116.60 }
+        ]
     },
 
     // 3. KLASSE
