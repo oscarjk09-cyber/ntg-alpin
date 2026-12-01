@@ -1,4 +1,9 @@
+```css
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* =====================================================
+   GLOBALT
+===================================================== */
 
 * {
     box-sizing: border-box;
@@ -8,37 +13,58 @@
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
     font-family: 'Inter', Arial, sans-serif;
     background:
-        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.07), transparent 35%),
-        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.04), transparent 30%),
+        radial-gradient(
+            circle at 20% 0%,
+            rgba(56, 189, 248, 0.07),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(56, 189, 248, 0.04),
+            transparent 30%
+        ),
         #080d18;
+
     color: #f8fafc;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* =========================
-   NAV
-========================= */
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+/* =====================================================
+   NAVIGASJON
+===================================================== */
 
 nav {
     min-height: 85px;
     padding: 0 7%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    background: rgba(8, 13, 24, 0.72);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-
     position: sticky;
     top: 0;
     z-index: 100;
+
+    background: rgba(8, 13, 24, 0.58);
+
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 /* NTG LOGO */
@@ -53,12 +79,15 @@ nav {
     width: 115px;
     height: auto;
     display: block;
-    transition: all 0.25s ease;
+
+    transition: transform 0.25s ease;
 }
 
 .ntg-logo:hover img {
     transform: scale(1.03);
 }
+
+/* NAV TEKST */
 
 nav h2 {
     font-size: 19px;
@@ -73,10 +102,15 @@ nav h2 span {
 nav a {
     color: #aab7ca;
     text-decoration: none;
+
     margin-left: 25px;
+
     font-size: 12px;
     font-weight: 600;
-    transition: all 0.25s ease;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 nav a:hover {
@@ -84,17 +118,20 @@ nav a:hover {
     transform: translateY(-1px);
 }
 
-/* =========================
-   FORSIDE
-========================= */
+/* =====================================================
+   FORSIDE / HERO
+===================================================== */
 
 .hero {
     min-height: 680px;
     padding: 110px 10%;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
+
     position: relative;
+    overflow: hidden;
 
     background:
         linear-gradient(
@@ -113,8 +150,6 @@ nav a:hover {
 
     background-size: cover;
     background-position: center 55%;
-
-    overflow: hidden;
 }
 
 .hero::after {
@@ -139,6 +174,7 @@ nav a:hover {
 
 .hero p:first-child {
     color: #38bdf8;
+
     letter-spacing: 5px;
     font-size: 13px;
     font-weight: 800;
@@ -146,21 +182,43 @@ nav a:hover {
 
 .hero h1 {
     font-size: clamp(55px, 8vw, 100px);
-    line-height: .95;
+    line-height: 0.95;
+
     letter-spacing: -5px;
     font-weight: 900;
+
     margin: 25px 0;
 }
 
 .hero p {
     max-width: 470px;
+
     color: #cbd5e1;
+
     line-height: 1.8;
 }
 
+.hero-tag {
+    margin-top: 55px;
+
+    color: #64748b;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   KNAPPER
+===================================================== */
+
 .button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     width: fit-content;
+
     margin-top: 30px;
     padding: 16px 25px;
 
@@ -168,39 +226,43 @@ nav a:hover {
     color: #07111e;
 
     text-decoration: none;
+
     border-radius: 8px;
 
     font-size: 13px;
     font-weight: 800;
 
+    position: relative;
+    overflow: hidden;
+
     box-shadow:
         0 8px 30px rgba(56, 189, 248, 0.16);
 
-    transition: all .25s ease;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .button:hover {
     background: #ffffff;
+
     transform: translateY(-3px);
+
     box-shadow:
         0 12px 35px rgba(255, 255, 255, 0.12);
 }
 
-.hero-tag {
-    margin-top: 55px;
-    color: #64748b;
-    font-size: 10px;
-    letter-spacing: 3px;
-    font-weight: 700;
-}
-
-/* =========================
+/* =====================================================
    HOVEDINNHOLD
-========================= */
+===================================================== */
 
 main {
+    width: 100%;
     max-width: 1250px;
-    margin: auto;
+
+    margin: 0 auto;
+
     padding: 30px;
 }
 
@@ -210,27 +272,34 @@ section {
 
 .section-label {
     color: #38bdf8;
+
     font-size: 11px;
     letter-spacing: 3px;
     font-weight: 800;
+
     margin-bottom: 12px;
 }
 
 section h2 {
+    color: #f8fafc;
+
     font-size: 34px;
     font-weight: 800;
+
     margin-bottom: 15px;
 }
 
 .section-description {
     color: #94a3b8;
+
     line-height: 1.7;
+
     margin-bottom: 30px;
 }
 
-/* =========================
-   GLASS FELLES
-========================= */
+/* =====================================================
+   FELLES LIQUID GLASS
+===================================================== */
 
 .overview-card,
 .selectors,
@@ -238,48 +307,125 @@ section h2 {
 .card,
 .athlete-card,
 #about {
+    position: relative;
+    overflow: hidden;
+
     background:
         linear-gradient(
             145deg,
-            rgba(20, 31, 50, 0.72),
-            rgba(10, 18, 32, 0.58)
+            rgba(20, 31, 50, 0.68),
+            rgba(10, 18, 32, 0.54)
         );
 
     border: 1px solid rgba(148, 163, 184, 0.13);
 
+    backdrop-filter: blur(25px) saturate(140%);
+    -webkit-backdrop-filter: blur(25px) saturate(140%);
+
     box-shadow:
         0 20px 60px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.025);
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.02);
 }
 
-/* =========================
+/* FAST GLASSREFLEKS */
+
+.overview-card::before,
+.selectors::before,
+.chart-container::before,
+.card::before,
+.athlete-card::before,
+#about::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.10),
+            transparent 35%,
+            transparent 70%,
+            rgba(255, 255, 255, 0.025)
+        );
+
+    pointer-events: none;
+}
+
+/* BEVEGELIG LYSLINJE */
+
+.overview-card::after,
+.selectors::after,
+.chart-container::after,
+.card::after,
+.athlete-card::after,
+#about::after {
+    content: "";
+
+    position: absolute;
+
+    top: -100%;
+    left: -70%;
+
+    width: 45%;
+    height: 300%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.09),
+            transparent
+        );
+
+    transform: rotate(18deg);
+
+    transition: left 0.8s ease;
+
+    pointer-events: none;
+}
+
+.overview-card:hover::after,
+.selectors:hover::after,
+.chart-container:hover::after,
+.card:hover::after,
+.athlete-card:hover::after,
+#about:hover::after {
+    left: 120%;
+}
+
+/* =====================================================
    OVERSIKT
-========================= */
+===================================================== */
 
 .overview {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
+
     gap: 20px;
+
     padding-top: 40px;
 }
 
 .overview-card {
     padding: 25px;
+
     border-radius: 16px;
 
     transition:
-        transform .25s ease,
-        border-color .25s ease,
-        box-shadow .25s ease;
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .overview-card:hover {
     transform: translateY(-4px);
 
-    border-color: rgba(56, 189, 248, 0.28);
+    border-color: rgba(56, 189, 248, 0.30);
 
     box-shadow:
         0 18px 50px rgba(0, 0, 0, 0.25),
@@ -294,14 +440,19 @@ section h2 {
 
 .overview-card span {
     font-size: 11px;
+
     font-weight: 700;
+
     letter-spacing: 2px;
 }
 
 .overview-card strong {
     display: block;
+
     font-size: 38px;
+
     margin: 12px 0 5px;
+
     color: #38bdf8;
 }
 
@@ -309,66 +460,84 @@ section h2 {
     font-size: 12px;
 }
 
-/* =========================
+/* =====================================================
    SAMMENLIGNING
-========================= */
+===================================================== */
 
 .selectors {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
+
     gap: 20px;
 
     padding: 25px;
+
     border-radius: 16px;
 }
 
 label {
     display: block;
+
     color: #94a3b8;
+
     font-size: 12px;
     font-weight: 700;
+
     margin-bottom: 12px;
 }
 
 select,
 input[type="search"] {
     width: 100%;
+
     padding: 15px;
 
-    background: rgba(4, 10, 20, 0.58);
+    background: rgba(15, 25, 42, 0.48);
+
     color: white;
 
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+
     border-radius: 9px;
 
     font-size: 13px;
+
     outline: none;
 
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+
     transition:
-        border-color .2s ease,
-        background .2s ease,
-        box-shadow .2s ease;
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 select:hover,
 input[type="search"]:hover {
-    background: rgba(8, 16, 30, 0.72);
+    background: rgba(20, 32, 52, 0.60);
+
+    box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.12),
+        0 8px 30px rgba(56, 189, 248, 0.05);
 }
 
 select:focus,
-input:focus {
+input[type="search"]:focus {
     border-color: rgba(56, 189, 248, 0.7);
 
     box-shadow:
         0 0 0 3px rgba(56, 189, 248, 0.08);
 }
 
-/* =========================
+/* =====================================================
    GRAF
-========================= */
+===================================================== */
 
 .chart-container {
     margin-top: 25px;
+
     padding: 30px;
 
     border-radius: 16px;
@@ -378,10 +547,13 @@ input:focus {
 
 .chart-heading {
     display: flex;
+
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 25px;
+
     gap: 15px;
+
+    margin-bottom: 25px;
 }
 
 .chart-heading h3 {
@@ -390,20 +562,26 @@ input:focus {
 
 .chart-heading p {
     color: #94a3b8;
+
     font-size: 12px;
+
     margin-top: 7px;
 }
 
 .chart-heading span {
-    font-size: 11px;
     color: #38bdf8;
+
+    font-size: 11px;
+
     font-weight: 700;
 }
 
 #developmentChart {
     width: 100%;
     height: 320px;
+
     display: block;
+
     overflow: visible;
 }
 
@@ -413,17 +591,24 @@ input:focus {
 
 .chart-legend {
     display: flex;
+
     gap: 25px;
+
     margin-top: 20px;
+
     color: #aab7ca;
+
     font-size: 12px;
 }
 
 .legend-dot {
     display: inline-block;
+
     width: 9px;
     height: 9px;
+
     border-radius: 50%;
+
     margin-right: 7px;
 }
 
@@ -435,32 +620,35 @@ input:focus {
     background: #fb923c;
 }
 
-/* =========================
+/* =====================================================
    STATISTIKK
-========================= */
+===================================================== */
 
 .cards {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
+
     gap: 20px;
 }
 
 .card {
     padding: 30px;
+
     border-radius: 16px;
 
-    transition:
-        transform .25s ease,
-        border-color .25s ease,
-        box-shadow .25s ease;
-
     min-width: 0;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .card:hover {
-    border-color: rgba(56, 189, 248, 0.3);
-
     transform: translateY(-4px);
+
+    border-color: rgba(56, 189, 248, 0.30);
 
     box-shadow:
         0 20px 55px rgba(0, 0, 0, 0.25),
@@ -469,19 +657,24 @@ input:focus {
 
 .card p {
     color: #94a3b8;
+
     font-size: 11px;
     font-weight: 700;
+
     letter-spacing: 1px;
 }
 
 .card h3 {
     font-size: 22px;
+
     margin: 18px 0 12px;
+
     overflow-wrap: anywhere;
 }
 
 .card span {
     color: #38bdf8;
+
     font-size: 12px;
 }
 
@@ -489,54 +682,65 @@ input:focus {
     color: #fb923c;
 }
 
-/* =========================
+/* =====================================================
    UTØVEROVERSIKT
-========================= */
+===================================================== */
 
 #athleteSearch {
+    width: 100%;
     max-width: 450px;
+
     margin-bottom: 30px;
 }
 
 .athlete-grid {
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
+
     gap: 12px;
 }
 
 .group-heading {
     grid-column: 1 / -1;
+
+    color: #38bdf8;
+
     font-size: 17px;
+
     margin-top: 30px;
     margin-bottom: 8px;
-    color: #38bdf8;
 }
 
 .athlete-card {
     display: flex;
+
     align-items: center;
     justify-content: space-between;
+
     gap: 12px;
 
     padding: 18px;
+
     border-radius: 13px;
 
     transition:
-        transform .22s ease,
-        border-color .22s ease,
-        background .22s ease;
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease;
 }
 
 .athlete-card:hover {
-    border-color: rgba(56, 189, 248, 0.3);
-
     transform: translateY(-2px);
+
+    border-color: rgba(56, 189, 248, 0.30);
 
     background:
         linear-gradient(
             145deg,
-            rgba(25, 40, 64, 0.8),
-            rgba(10, 18, 32, 0.65)
+            rgba(25, 40, 64, 0.78),
+            rgba(10, 18, 32, 0.62)
         );
 }
 
@@ -546,6 +750,7 @@ input:focus {
 
 .athlete-card span {
     color: #94a3b8;
+
     font-size: 10px;
 }
 
@@ -564,142 +769,219 @@ input:focus {
 
     font-size: 10px;
     font-weight: 700;
+
     white-space: nowrap;
 
+    position: relative;
+    overflow: hidden;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
     transition:
-        all .2s ease;
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .athlete-card button:hover {
     background: #38bdf8;
+
     color: #07111e;
 
     box-shadow:
         0 5px 20px rgba(56, 189, 248, 0.18);
 }
 
-/* =========================
+/* =====================================================
    OM PROSJEKTET
-========================= */
+===================================================== */
 
 #about {
     padding: 45px;
+
     border-radius: 16px;
 }
 
 #about p {
     max-width: 700px;
+
     color: #aab7ca;
+
     line-height: 1.9;
 }
 
 .fis-link {
     display: inline-block;
+
     margin-top: 25px;
+
     color: #38bdf8;
+
     font-size: 12px;
     font-weight: 800;
+
     text-decoration: none;
 
-    transition: all .2s ease;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .fis-link:hover {
     color: white;
+
     transform: translateX(3px);
 }
 
 #about .data-note {
     margin-top: 20px;
+
     font-size: 11px;
+
     color: #64748b;
 }
 
-/* =========================
+/* =====================================================
    FOOTER
-========================= */
+===================================================== */
 
 footer {
     text-align: center;
+
     padding: 35px;
 
-    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    border-top: 1px solid rgba(148, 163, 184, 0.10);
 
     color: #64748b;
+
     font-size: 11px;
+
     letter-spacing: 1px;
 }
 
-/* =========================
-   MOBIL
-========================= */
+/* =====================================================
+   THEME TOGGLE / KNAPPER
+===================================================== */
 
-@media (max-width: 800px) {
+.theme-toggle {
+    position: relative;
+    overflow: hidden;
 
-    nav {
-        padding: 20px;
-        align-items: flex-start;
-        gap: 20px;
-        flex-direction: column;
+    cursor: pointer;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* =====================================================
+   KNAPP / GLASS GLANS
+===================================================== */
+
+.button::after,
+.theme-toggle::after,
+.athlete-card button::after {
+    content: "";
+
+    position: absolute;
+
+    top: -80%;
+    left: -100%;
+
+    width: 50%;
+    height: 250%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.35),
+            transparent
+        );
+
+    transform: rotate(20deg);
+
+    transition: left 0.6s ease;
+
+    pointer-events: none;
+}
+
+.button:hover::after,
+.theme-toggle:hover::after,
+.athlete-card button:hover::after {
+    left: 140%;
+}
+
+/* =====================================================
+   RIPPLE / DRÅPE-EFFEKT
+===================================================== */
+
+.ripple {
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: rgba(56, 189, 248, 0.45);
+
+    transform: translate(-50%, -50%) scale(0);
+
+    animation: rippleEffect 0.8s ease-out;
+
+    pointer-events: none;
+
+    box-shadow:
+        0 0 20px rgba(56, 189, 248, 0.25),
+        0 0 40px rgba(56, 189, 248, 0.12);
+}
+
+@keyframes rippleEffect {
+
+    0% {
+        width: 10px;
+        height: 10px;
+
+        opacity: 0.8;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0);
     }
 
-    nav div {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
+    50% {
+        opacity: 0.35;
     }
 
-    nav a {
-        margin: 0;
-    }
+    100% {
+        width: 450px;
+        height: 450px;
 
-    .ntg-logo img {
-        width: 100px;
-    }
+        opacity: 0;
 
-    .hero {
-        padding: 90px 25px;
-        min-height: 500px;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    main {
-        padding: 20px;
-    }
-
-    .selectors,
-    .cards,
-    .overview {
-        grid-template-columns: 1fr;
-    }
-
-    .athlete-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .athlete-card {
-        flex-wrap: wrap;
-    }
-
-    .chart-container {
-        padding: 15px;
-    }
-
-    #about {
-        padding: 25px;
+        transform:
+            translate(-50%, -50%)
+            scale(1);
     }
 }
-/* =========================
-   LYS MODUS
-========================= */
+
+/* =====================================================
+   LIGHT MODE
+===================================================== */
 
 body.light-mode {
     background:
-        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08), transparent 35%),
-        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.05), transparent 30%),
+        radial-gradient(
+            circle at 20% 0%,
+            rgba(56, 189, 248, 0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(56, 189, 248, 0.05),
+            transparent 30%
+        ),
         #f4f7fb;
 
     color: #0f172a;
@@ -708,8 +990,12 @@ body.light-mode {
 /* NAV */
 
 body.light-mode nav {
-    background: rgba(255, 255, 255, 0.78);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.58);
+
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+
+    backdrop-filter: blur(30px) saturate(170%);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
 }
 
 body.light-mode nav h2 {
@@ -768,7 +1054,7 @@ body.light-mode .button:hover {
     color: white;
 }
 
-/* SECTIONS */
+/* SEKSJONER */
 
 body.light-mode section h2 {
     color: #0f172a;
@@ -787,17 +1073,17 @@ body.light-mode .card,
 body.light-mode .athlete-card,
 body.light-mode #about {
     background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.88),
-            rgba(248, 250, 252, 0.82)
-        );
+        rgba(255, 255, 255, 0.48);
 
-    border: 1px solid rgba(15, 23, 42, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(25px) saturate(150%);
+    -webkit-backdrop-filter: blur(25px) saturate(150%);
 
     box-shadow:
         0 20px 60px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.03);
 }
 
 /* OVERSIKT */
@@ -811,11 +1097,11 @@ body.light-mode .overview-card:hover {
     border-color: rgba(2, 132, 199, 0.35);
 
     box-shadow:
-        0 18px 50px rgba(15, 23, 42, 0.1),
+        0 18px 50px rgba(15, 23, 42, 0.10),
         0 0 35px rgba(56, 189, 248, 0.06);
 }
 
-/* SELECTORS */
+/* INPUTS */
 
 body.light-mode label {
     color: #64748b;
@@ -823,19 +1109,27 @@ body.light-mode label {
 
 body.light-mode select,
 body.light-mode input[type="search"] {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.55);
+
     color: #0f172a;
-    border: 1px solid rgba(15, 23, 42, 0.14);
+
+    border: 1px solid rgba(15, 23, 42, 0.10);
+
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 body.light-mode select:hover,
 body.light-mode input[type="search"]:hover {
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.75);
 }
 
 body.light-mode select:focus,
-body.light-mode input:focus {
-    border-color: rgba(2, 132, 199, 0.7);
+body.light-mode input[type="search"]:focus {
+    border-color: rgba(2, 132, 199, 0.70);
+
+    box-shadow:
+        0 0 0 3px rgba(2, 132, 199, 0.08);
 }
 
 /* GRAF */
@@ -876,23 +1170,26 @@ body.light-mode .athlete-card:hover {
     background:
         linear-gradient(
             145deg,
-            rgba(255, 255, 255, 0.98),
-            rgba(241, 245, 249, 0.9)
+            rgba(255, 255, 255, 0.82),
+            rgba(241, 245, 249, 0.70)
         );
 }
 
 body.light-mode .athlete-card button {
-    background: rgba(241, 245, 249, 0.9);
+    background: rgba(241, 245, 249, 0.80);
+
     color: #0284c7;
+
     border-color: rgba(15, 23, 42, 0.12);
 }
 
 body.light-mode .athlete-card button:hover {
     background: #38bdf8;
+
     color: #07111e;
 }
 
-/* OM PROSJEKTET */
+/* OM */
 
 body.light-mode #about p {
     color: #475569;
@@ -909,313 +1206,12 @@ body.light-mode .fis-link:hover {
 /* FOOTER */
 
 body.light-mode footer {
-    border-top: 1px solid rgba(15, 23, 42, 0.1);
+    border-top-color: rgba(15, 23, 42, 0.10);
+
     color: #64748b;
 }
 
-/* =====================================================
-   LIQUID GLASS
-===================================================== */
-
-/* Mer glass på hovedkortene */
-
-.overview-card,
-.selectors,
-.chart-container,
-.card,
-.athlete-card,
-#about {
-    position: relative;
-    overflow: hidden;
-
-    backdrop-filter: blur(25px) saturate(140%);
-    -webkit-backdrop-filter: blur(25px) saturate(140%);
-
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.02);
-}
-
-/* Glassrefleksjon */
-.overview-card::before,
-.selectors::before,
-.chart-container::before,
-.card::before,
-.athlete-card::before,
-#about::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    border-radius: inherit;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.12),
-            transparent 35%,
-            transparent 70%,
-            rgba(255, 255, 255, 0.035)
-        );
-
-    pointer-events: none;
-    z-index: -1;
-}
-
-/* Hover – glass får mer dybde */
-.overview-card:hover,
-.card:hover,
-.athlete-card:hover {
-    border-color: rgba(125, 211, 252, 0.35);
-
-    box-shadow:
-        0 18px 50px rgba(0, 0, 0, 0.22),
-        inset 0 1px 1px rgba(255, 255, 255, 0.22),
-        0 0 25px rgba(56, 189, 248, 0.06);
-}
-
-/* Glass på navigasjonen */
-nav {
-    background: rgba(8, 13, 24, 0.58);
-
-    backdrop-filter: blur(30px) saturate(160%);
-    -webkit-backdrop-filter: blur(30px) saturate(160%);
-
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-/* Glass på input og select */
-select,
-input[type="search"] {
-    background: rgba(15, 25, 42, 0.48);
-
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-
-    border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-/* ==========================================
-   LIGHT MODE GLASS
-========================================== */
-
-body.light-mode .overview-card,
-body.light-mode .selectors,
-body.light-mode .chart-container,
-body.light-mode .card,
-body.light-mode .athlete-card,
-body.light-mode #about {
-    background: rgba(255, 255, 255, 0.48) !important;
-
-    backdrop-filter: blur(28px) saturate(170%);
-    -webkit-backdrop-filter: blur(28px) saturate(170%);
-
-    border: 1px solid rgba(255, 255, 255, 0.8);
-
-    box-shadow:
-        0 12px 40px rgba(15, 23, 42, 0.07),
-        inset 0 1px 1px rgba(255, 255, 255, 0.95),
-        inset 0 -1px 1px rgba(15, 23, 42, 0.04);
-}
-
-body.light-mode nav {
-    background: rgba(255, 255, 255, 0.58);
-
-    backdrop-filter: blur(30px) saturate(170%);
-    -webkit-backdrop-filter: blur(30px) saturate(170%);
-
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-}
-
-body.light-mode select,
-body.light-mode input[type="search"] {
-    background: rgba(255, 255, 255, 0.55);
-
-    color: #0f172a;
-
-    border: 1px solid rgba(15, 23, 42, 0.10);
-}
-
-/* Mobil – behold god lesbarhet */
-@media (max-width: 600px) {
-    .overview-card,
-    .selectors,
-    .chart-container,
-    .card,
-    .athlete-card,
-    #about {
-        backdrop-filter: blur(22px) saturate(150%);
-        -webkit-backdrop-filter: blur(22px) saturate(150%);
-    }
-}
-
-/* Respekter redusert bevegelse */
-@media (prefers-reduced-motion: reduce) {
-    .overview-card,
-    .card,
-    .athlete-card {
-        transition: none;
-    }
-}
-
-/* Flytende lysrefleks */
-.overview-card::before,
-.selectors::before,
-.chart-container::before,
-.card::before,
-.athlete-card::before,
-#about::before {
-    content: "";
-    position: absolute;
-    top: -100%;
-    left: -60%;
-    width: 45%;
-    height: 300%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.10),
-        transparent
-    );
-
-    transform: rotate(18deg);
-    transition: left 0.8s ease;
-
-    pointer-events: none;
-}
-
-.overview-card:hover::before,
-.selectors:hover::before,
-.chart-container:hover::before,
-.card:hover::before,
-.athlete-card:hover::before,
-#about:hover::before {
-    left: 120%;
-}
-
-/* Glass-knapper */
-.button,
-.theme-toggle,
-.athlete-card button {
-    position: relative;
-    overflow: hidden;
-
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-}
-
-/* Glans på knapper */
-.button::after,
-.theme-toggle::after,
-.athlete-card button::after {
-    content: "";
-    position: absolute;
-    top: -80%;
-    left: -100%;
-    width: 50%;
-    height: 250%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.35),
-        transparent
-    );
-
-    transform: rotate(20deg);
-    transition: left 0.6s ease;
-
-    pointer-events: none;
-}
-
-.button:hover::after,
-.theme-toggle:hover::after,
-.athlete-card button:hover::after {
-    left: 140%;
-}
-
-/* =====================================================
-   BØLGE / DRÅPE-EFFEKT
-===================================================== */
-
-.ripple {
-    position: absolute;
-
-    width: 10px;
-    height: 10px;
-
-    border-radius: 50%;
-
-    background: rgba(56, 189, 248, 0.45);
-
-    transform: translate(-50%, -50%) scale(0);
-
-    animation: rippleEffect 0.8s ease-out;
-
-    pointer-events: none;
-
-    box-shadow:
-        0 0 20px rgba(56, 189, 248, 0.25),
-        0 0 40px rgba(56, 189, 248, 0.12);
-}
-
-@keyframes rippleEffect {
-    0% {
-        width: 10px;
-        height: 10px;
-        opacity: 0.8;
-        transform: translate(-50%, -50%) scale(0);
-    }
-
-    50% {
-        opacity: 0.35;
-    }
-
-    100% {
-        width: 450px;
-        height: 450px;
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
-
-/* =====================================================
-   LIQUID GLASS PÅ INPUTS
-===================================================== */
-
-select,
-input[type="search"] {
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-}
-
-select:hover,
-input[type="search"]:hover {
-    box-shadow:
-        0 0 0 1px rgba(56, 189, 248, 0.12),
-        0 8px 30px rgba(56, 189, 248, 0.05);
-}
-
-/* =====================================================
-   LYS MODUS – MER GLASS
-===================================================== */
-
-body.light-mode .overview-card,
-body.light-mode .selectors,
-body.light-mode .chart-container,
-body.light-mode .card,
-body.light-mode .athlete-card,
-body.light-mode #about {
-    backdrop-filter: blur(25px) saturate(145%);
-    -webkit-backdrop-filter: blur(25px) saturate(145%);
-
-    box-shadow:
-        0 20px 60px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.03);
-}
+/* RIPPLE */
 
 body.light-mode .ripple {
     background: rgba(2, 132, 199, 0.22);
@@ -1223,34 +1219,84 @@ body.light-mode .ripple {
     box-shadow:
         0 0 20px rgba(2, 132, 199, 0.15),
         0 0 40px rgba(2, 132, 199, 0.08);
-/* =========================================================
-   MOBILE / IOS OPTIMIZATION
-========================================================= */
-
-html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
 }
 
-body {
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 800px) {
+
+    nav {
+        padding: 20px;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+        flex-direction: column;
+    }
+
+    nav div {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .ntg-logo img {
+        width: 100px;
+    }
+
+    .hero {
+        min-height: 500px;
+
+        padding: 90px 25px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .overview,
+    .selectors,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .athlete-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .athlete-card {
+        flex-wrap: wrap;
+    }
+
+    .chart-container {
+        padding: 20px;
+    }
+
+    #about {
+        padding: 30px;
+    }
 }
 
-/* Bedre scrolling på iPhone */
-main {
-    width: 100%;
-}
-
-/* =========================================================
-   IPHONE / SMÅ SKJERMER
-========================================================= */
+/* =====================================================
+   MOBIL / IPHONE
+===================================================== */
 
 @media (max-width: 600px) {
 
-    /* -------------------------
-       NAV
-    ------------------------- */
+    /* NAV */
 
     nav {
         min-height: auto;
@@ -1269,8 +1315,16 @@ main {
         -webkit-backdrop-filter: blur(24px) saturate(150%);
     }
 
+    body.light-mode nav {
+        background: rgba(255, 255, 255, 0.72);
+
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+
     nav h2 {
         font-size: 17px;
+
         letter-spacing: 1.5px;
     }
 
@@ -1278,6 +1332,7 @@ main {
         width: 100%;
 
         display: flex;
+
         align-items: center;
 
         gap: 7px;
@@ -1312,6 +1367,12 @@ main {
         border: 1px solid rgba(148, 163, 184, 0.08);
     }
 
+    body.light-mode nav a {
+        background: rgba(15, 23, 42, 0.04);
+
+        border-color: rgba(15, 23, 42, 0.07);
+    }
+
     .theme-toggle {
         flex: 0 0 auto;
 
@@ -1324,10 +1385,7 @@ main {
         border-radius: 999px;
     }
 
-
-    /* -------------------------
-       HERO
-    ------------------------- */
+    /* HERO */
 
     .hero {
         min-height: 680px;
@@ -1339,10 +1397,7 @@ main {
 
         justify-content: flex-end;
 
-        background-position:
-            63% center;
-
-        background-size: cover;
+        background-position: 63% center;
     }
 
     .hero::after {
@@ -1355,8 +1410,19 @@ main {
             );
     }
 
+    body.light-mode .hero::after {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(244, 247, 251, 0.02) 20%,
+                rgba(244, 247, 251, 0.25) 48%,
+                rgba(244, 247, 251, 0.82) 100%
+            );
+    }
+
     .hero p:first-child {
         font-size: 10px;
+
         letter-spacing: 3px;
 
         margin-bottom: 5px;
@@ -1365,7 +1431,7 @@ main {
     .hero h1 {
         font-size: clamp(48px, 16vw, 76px);
 
-        line-height: 0.9;
+        line-height: 0.90;
 
         letter-spacing: -3px;
 
@@ -1385,17 +1451,13 @@ main {
 
         max-width: 320px;
 
-        text-align: center;
+        min-height: 50px;
 
         margin-top: 24px;
 
         padding: 15px 18px;
 
-        min-height: 50px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        text-align: center;
     }
 
     .hero-tag {
@@ -1406,10 +1468,7 @@ main {
         letter-spacing: 2px;
     }
 
-
-    /* -------------------------
-       MAIN
-    ------------------------- */
+    /* MAIN */
 
     main {
         width: 100%;
@@ -1449,14 +1508,9 @@ main {
         margin-bottom: 22px;
     }
 
-
-    /* -------------------------
-       OVERSIKT
-    ------------------------- */
+    /* OVERSIKT */
 
     .overview {
-        display: grid;
-
         grid-template-columns: 1fr;
 
         gap: 12px;
@@ -1467,9 +1521,9 @@ main {
     .overview-card {
         padding: 21px;
 
-        border-radius: 17px;
-
         min-height: 120px;
+
+        border-radius: 17px;
     }
 
     .overview-card strong {
@@ -1478,10 +1532,7 @@ main {
         margin: 9px 0 4px;
     }
 
-
-    /* -------------------------
-       SAMMENLIGNING
-    ------------------------- */
+    /* SAMMENLIGNING */
 
     .selectors {
         grid-template-columns: 1fr;
@@ -1509,26 +1560,20 @@ main {
 
         border-radius: 11px;
 
-        /* Viktig på iPhone */
         appearance: none;
         -webkit-appearance: none;
     }
 
-
-    /* -------------------------
-       GRAF
-    ------------------------- */
+    /* GRAF */
 
     .chart-container {
         margin-top: 14px;
 
         padding: 18px 14px;
 
-        border-radius: 17px;
-
         min-height: 390px;
 
-        overflow: hidden;
+        border-radius: 17px;
     }
 
     .chart-heading {
@@ -1575,10 +1620,7 @@ main {
         font-size: 10px;
     }
 
-
-    /* -------------------------
-       STATISTIKK
-    ------------------------- */
+    /* STATISTIKK */
 
     .cards {
         grid-template-columns: 1fr;
@@ -1600,10 +1642,7 @@ main {
         margin: 13px 0 9px;
     }
 
-
-    /* -------------------------
-       UTØVERE
-    ------------------------- */
+    /* UTØVERE */
 
     #athleteSearch {
         width: 100%;
@@ -1651,10 +1690,7 @@ main {
         border-radius: 9px;
     }
 
-
-    /* -------------------------
-       OM PROSJEKTET
-    ------------------------- */
+    /* OM */
 
     #about {
         padding: 27px 21px;
@@ -1674,10 +1710,7 @@ main {
         line-height: 1.6;
     }
 
-
-    /* -------------------------
-       FOOTER
-    ------------------------- */
+    /* FOOTER */
 
     footer {
         padding:
@@ -1689,12 +1722,23 @@ main {
 
         line-height: 1.7;
     }
+
+    /* GLASS PÅ MOBIL */
+
+    .overview-card,
+    .selectors,
+    .chart-container,
+    .card,
+    .athlete-card,
+    #about {
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+    }
 }
 
-
-/* =========================================================
-   VERY SMALL IPHONES
-========================================================= */
+/* =====================================================
+   VELDIG SMÅ TELEFONER
+===================================================== */
 
 @media (max-width: 380px) {
 
@@ -1747,21 +1791,18 @@ main {
     }
 }
 
-
-/* =========================================================
-   TOUCH DEVICES
-========================================================= */
+/* =====================================================
+   TOUCH
+===================================================== */
 
 @media (hover: none) and (pointer: coarse) {
 
-    /* Unngå hover-effekter som kan bli hengende på iPhone */
     .overview-card:hover,
     .card:hover,
     .athlete-card:hover {
         transform: none;
     }
 
-    /* Litt større trykkflater */
     nav a,
     .theme-toggle,
     .athlete-card button,
@@ -1769,7 +1810,6 @@ main {
         min-height: 44px;
     }
 
-    /* Ingen uventet tekstmarkering ved trykk */
     button,
     .button,
     nav a,
@@ -1778,10 +1818,33 @@ main {
     }
 }
 
+/* =====================================================
+   REDUSERT BEVEGELSE
+===================================================== */
 
-/* =========================================================
-   IOS SAFETY AREA
-========================================================= */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .overview-card,
+    .card,
+    .athlete-card,
+    .button,
+    .ntg-logo img,
+    nav a {
+        transition: none;
+    }
+
+    .ripple {
+        animation: none;
+    }
+}
+
+/* =====================================================
+   IOS SAFE AREA
+===================================================== */
 
 @supports (padding: max(0px)) {
 
@@ -1799,3 +1862,4 @@ main {
         padding-bottom: max(28px, env(safe-area-inset-bottom));
     }
 }
+```
